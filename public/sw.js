@@ -1,24 +1,19 @@
 /*
-  NoviFood Service Worker — offline fallback strategy.
+  NoviFood Service Worker — generated at build time. Do not edit by hand.
+  BUILD_ID: 3024a76
 
-  Strategy:
-  - On install: cache the offline page and key app assets.
-  - On fetch: try network first; if it fails for a navigation request,
-    return the offline page so the user sees a friendly message instead
-    of the browser's default error screen.
-  - API calls (/api/*) and Supabase requests are not intercepted —
-    they fail naturally so the app can show its own error UI.
+  Update strategy (prompt):
+  - A new build changes this file and installs a waiting worker.
+  - The app shows an update prompt; the user applies it via SKIP_WAITING.
+  - Foreground checks (focus / visibility) help installed iOS PWAs pick up updates.
 */
 
-const CACHE_NAME = 'novifood-v1';
+const CACHE_NAME = 'novifood-3024a76';
 const OFFLINE_PAGE = '/offline';
 const PRECACHE = [OFFLINE_PAGE, '/'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)),
-  );
-  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)));
 });
 
 self.addEventListener('activate', (event) => {
@@ -30,17 +25,19 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  /* Skip non-GET requests and cross-origin requests */
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
-
-  /* Skip API routes — let them fail naturally */
   if (url.pathname.startsWith('/api/')) return;
 
-  /* Network-first: try live, cache shell page on success, serve offline on failure */
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -54,7 +51,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* Cache-first for static assets (_next/static, icons, etc.) */
   event.respondWith(
     caches.match(request).then(
       (cached) =>
