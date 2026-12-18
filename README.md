@@ -1,15 +1,31 @@
 # NoviFood
 
+**A simple nutrition tracker: log meals, count calories and macros, and keep an eye on your weight.**
+
+NoviFood is a mobile-friendly web app (PWA). Add a meal by typing it, by voice or
+from a photo, and see how your day compares with your calorie and protein, fat
+and carb goals. Live version: [novifood.vercel.app](https://novifood.vercel.app).
+
+## Features
+
+- Food diary by day: add, edit and delete meals, choose the meal type and the real portion weight
+- Daily summary of calories and macros against your own goals, plus a streak of logged days
+- Food recognition from a photo, and a voice flow: speak, review the found products and the AI estimate, then save
+- Product database: your own products plus a cache of [Open Food Facts](https://world.openfoodfacts.org/)
+- Diary history, weekly stats and a weight log
+- CSV export and import of the diary and weight
+- Email sign-in, with each user's data isolated by Supabase row-level security
+- Russian and English interface, light and dark themes, offline page
+
+Built with Next.js, React, TypeScript, Tailwind CSS, Supabase and the Google Gemini API.
+A detailed description of the architecture, data and API (in Russian) is in [docs/plan.md](docs/plan.md).
+
 ## Product data
 
 NoviFood keeps a small local cache of products requested by users instead of
 importing the full Open Food Facts catalogue. Product data is provided by
 [Open Food Facts](https://world.openfoodfacts.org/) and is available under the
 [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
-
-NoviFood — a simple and smart nutrition tracker for calories, meals, and healthy habits.
-
-Подробное описание возможностей, архитектуры, данных и API: [docs/plan.md](docs/plan.md).
 
 ---
 
@@ -77,3 +93,7 @@ npm run dev
 npm test          # unit tests (Vitest)
 npm run test:e2e  # end-to-end tests (Playwright)
 ```
+
+## License
+
+[Apache-2.0](LICENSE)
